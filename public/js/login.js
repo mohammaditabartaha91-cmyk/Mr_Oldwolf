@@ -1,0 +1,1 @@
+async function login(){const r=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:u.value,password:p.value})}),d=await r.json();if(r.ok)location.href="/admin.html";else err.textContent=d.error}p.addEventListener("keydown",e=>e.key==="Enter"&&login());

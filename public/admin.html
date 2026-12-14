@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin | GAME SHOP</title>
+<link rel="stylesheet" href="/css/style.css"><style>.discountBox{margin:8px 0;padding:10px;border:1px solid rgba(255,255,255,.08);border-radius:12px}.discountBox label{display:block;margin-bottom:6px;font-weight:700}.discountBox input{margin-bottom:4px}</style>
+</head>
+<body class="adminPage">
+<header class="nav">
+  <a class="logo" href="/">GAME<span>SHOP</span></a>
+  <div><a class="adminLink" href="/">مشاهده فروشگاه</a><button class="logout" onclick="logout()">خروج</button></div>
+</header>
+<main class="dashboard">
+  <div class="dashHead">
+    <div><small>CONTROL PANEL</small><h1>مدیریت فروشگاه</h1></div>
+    <div class="stats"><div><b id="statProducts">0</b><span>محصول</span></div><div><b id="statOrders">0</b><span>سفارش</span></div></div>
+  </div>
+  <section class="adminGrid">
+    <div class="panel">
+      <h2>➕ افزودن محصول</h2>
+      <div id="productMsg"></div>
+      <input id="name" placeholder="نام محصول">
+      <input id="price" type="number" min="0" placeholder="قیمت به تومان">
+      <input id="stock" type="number" min="0" placeholder="موجودی">
+      <div class="discountBox"><label for="discount">🏷️ تخفیف محصول (%)</label><input id="discount" type="number" min="0" max="100" step="1" value="0" placeholder="مثلاً 20"> <div class="muted">۰ یعنی بدون تخفیف</div></div>
+      <select id="category">
+        <option value="اکانت">🎮 اکانت</option>
+        <option value="آیتم">🧩 آیتم</option>
+        <option value="گیفت‌کارت">🎁 گیفت‌کارت</option>
+        <option value="بازی">🎯 بازی</option>
+        <option value="خدمات">🛠️ خدمات</option>
+        <option value="سایر" selected>📦 سایر</option>
+      </select>
+      <input id="image" placeholder="لینک تصویر اصلی">
+      <textarea id="images" placeholder="لینک عکس‌های بیشتر؛ هر لینک در یک خط"></textarea>
+      <div class="muted">هر عکس را در یک خط وارد کن. عکس اول می‌تواند همان لینک تصویر اصلی باشد.</div>
+      <textarea id="desc" placeholder="توضیحات محصول"></textarea>
+      <button id="productSubmit" class="submit" onclick="saveProduct()">افزودن محصول</button>
+      <button id="cancelEdit" class="logout" onclick="resetProductForm()" style="display:none;margin-top:8px;width:100%">لغو ویرایش</button>
+    </div>
+
+    <div class="panel wide"><h2>📦 محصولات</h2><div id="products"></div></div>
+    <div class="panel wide"><h2>🧾 سفارش‌ها</h2><div id="orders"></div></div>
+
+    <div class="panel">
+      <h2>🔑 تغییر رمز</h2>
+      <input id="old" type="password" placeholder="رمز فعلی">
+      <input id="newp" type="password" placeholder="رمز جدید">
+      <button class="submit" onclick="changePass()">تغییر رمز</button>
+      <div id="passmsg"></div>
+    </div>
+  </section>
+</main>
+<script src="/js/admin.js"></script>
+</body>
+</html>

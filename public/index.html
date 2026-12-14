@@ -1,0 +1,37 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GAME SHOP</title><link rel="stylesheet" href="/css/style.css"><style>
+.storeTools{margin:18px 0 24px;padding:16px;border:1px solid rgba(255,255,255,.08);border-radius:18px;background:rgba(255,255,255,.025)}
+.searchBox input,.filterRow select{box-sizing:border-box;width:100%;padding:13px 15px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:#10131a;color:inherit;outline:none}
+.filterRow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.categoryTag{display:inline-block;margin-bottom:7px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.07);font-size:11px;opacity:.85}
+@media(max-width:700px){.filterRow{grid-template-columns:1fr}}
+</style><style>
+.price del,.detailPrice del{opacity:.5;margin-left:8px}.discountBadge{display:inline-block;padding:3px 7px;border-radius:8px;background:#ef4444;color:#fff;font-size:12px;font-weight:800}.discountBox{margin:8px 0;padding:10px;border:1px solid rgba(255,255,255,.08);border-radius:12px}.discountBox label{display:block;margin-bottom:6px;font-weight:700}.discountBox input{margin-bottom:4px}</style>
+</head><body><header class="nav"><a class="logo" href="/">GAME<span>SHOP</span></a><nav><a href="#products">محصولات</a><a href="#about">درباره ما</a><a href="/login.html">مدیریت</a></nav><button class="cart" onclick="openCart()">🛒 سبد <b id="count">0</b></button></header><main><section class="hero"><div class="heroText"><div class="badge">GAME • DIGITAL • STORE</div><h1>فروشگاه حرفه‌ای<br><span>GAME SHOP</span></h1><p>محصولات دیجیتال گیمینگ با ثبت سفارش سریع و ساده.</p><button class="heroBtn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">مشاهده محصولات</button></div><div class="heroCard"><div class="orb">GAME<br><b>SHOP</b></div></div></section><section id="products"><div class="title"><div><small>STORE</small><h2>محصولات ویژه</h2></div><span id="pc"></span></div>
+<section class="storeTools">
+  <div class="searchBox">
+    <input id="searchInput" type="search" placeholder="🔎 جستجوی محصول..." oninput="applyFilters()">
+  </div>
+  <div class="filterRow">
+    <select id="categoryFilter" onchange="applyFilters()">
+      <option value="all">همه دسته‌ها</option>
+      <option value="اکانت">🎮 بکاپ تیم اسپیک</option>
+      <option value="آیتم">🧩 آیتم</option>
+      <option value="گیفت‌کارت">🎁 گیفت‌کارت</option>
+      <option value="بازی">🎯 بازی</option>
+      <option value="خدمات">🛠️ خدمات</option>
+      <option value="سایر">📦 سایر</option>
+    </select>
+    <select id="sortFilter" onchange="applyFilters()">
+      <option value="newest">🆕 جدیدترین</option>
+      <option value="cheap">💰 ارزان‌ترین</option>
+      <option value="expensive">💎 گران‌ترین</option>
+      <option value="popular">🔥 محبوب‌ترین</option>
+    </select>
+    <select id="stockFilter" onchange="applyFilters()">
+      <option value="all">همه وضعیت‌ها</option>
+      <option value="in">✅ فقط موجود</option>
+      <option value="out">❌ فقط ناموجود</option>
+    </select>
+  </div>
+</section>
+<div id="grid" class="grid"></div></section><section id="about" class="about"><h2>خرید آسان</h2><p>تمامی حقوق مادی و معنی متعلق به سایت Game Shop می باشد.</p></section></main><div id="productModal" class="overlay hidden"><div class="productModal"><button class="x" onclick="closeProduct()">×</button><div id="productDetails"></div></div></div><div id="modal" class="overlay hidden"><div class="modal"><button class="x" onclick="closeCart()">×</button><h2>سبد خرید</h2><div id="items"></div><div class="sum">مجموع <b id="total">0</b> تومان</div><div class="fields"><input id="phone" placeholder="📱 شماره تلفن"><input id="rubika" placeholder="🟣 آیدی روبیکا"><input id="telegram" placeholder="🔵 آیدی تلگرام"></div><button class="submit" onclick="checkout()">ثبت نهایی سفارش</button><div id="msg"></div></div></div><script src="/js/store.js"></script></body></html>
